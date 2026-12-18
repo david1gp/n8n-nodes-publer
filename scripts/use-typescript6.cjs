@@ -7,8 +7,6 @@ const Module = require("node:module")
 
 const originalResolveFilename = Module._resolveFilename
 Module._resolveFilename = function (request, ...args) {
-  if (request === "typescript") {
-    request = "typescript6"
-  }
-  return originalResolveFilename.call(this, request, ...args)
+  const target = request === "typescript" ? "typescript6" : request
+  return originalResolveFilename.call(this, target, ...args)
 }
