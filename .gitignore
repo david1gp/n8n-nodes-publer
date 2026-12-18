@@ -8,3 +8,4 @@
 /*.code-workspace
 bun.lock
 bun.lockb
+/package-lock.json
