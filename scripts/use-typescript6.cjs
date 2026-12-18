@@ -3,12 +3,12 @@
 // support TypeScript 6.1+/7.x yet, so route `require('typescript')` to the
 // `typescript6` alias (npm:@typescript/typescript6) for these processes only.
 // The project itself type-checks with native `tsc` from `typescript@7`.
-const Module = require('node:module');
+const Module = require("node:module")
 
-const originalResolveFilename = Module._resolveFilename;
+const originalResolveFilename = Module._resolveFilename
 Module._resolveFilename = function (request, ...args) {
-  if (request === 'typescript') {
-    request = 'typescript6';
+  if (request === "typescript") {
+    request = "typescript6"
   }
-  return originalResolveFilename.call(this, request, ...args);
-};
+  return originalResolveFilename.call(this, request, ...args)
+}
