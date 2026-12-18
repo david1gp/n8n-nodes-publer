@@ -50,6 +50,9 @@ module.exports = {
 				'n8n-nodes-base/node-resource-description-filename-against-convention': 'off',
 				'n8n-nodes-base/node-param-fixed-collection-type-unsorted-items': 'off',
 				'n8n-nodes-base/node-param-options-type-unsorted-items': 'off',
+				// Node errors stay plain `Error`s: importing `NodeOperationError` from `n8n-workflow`
+				// at runtime breaks `bun test` (its ESM export points to a missing src/index.ts).
+				'n8n-nodes-base/node-execute-block-wrong-error-thrown': 'off',
 				"n8n-nodes-base/node-param-resource-with-plural-option": "off",
 			},
 		},

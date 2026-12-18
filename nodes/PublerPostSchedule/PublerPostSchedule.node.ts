@@ -28,7 +28,7 @@ export class PublerPostSchedule implements INodeType {
         name: "network",
         type: "options",
         required: true,
-        default: "",
+        default: "facebook",
         description: "Target social network for the post",
         options: [
           { name: "Facebook", value: "facebook" },
@@ -43,7 +43,7 @@ export class PublerPostSchedule implements INodeType {
           { name: "Mastodon", value: "mastodon" },
           { name: "Threads", value: "threads" },
           { name: "Bluesky", value: "bluesky" },
-          { name: "WordPress (Self-hosted)", value: "wordpress_basic" },
+          { name: "WordPress (Self-Hosted)", value: "wordpress_basic" },
           { name: "WordPress (Hosted)", value: "wordpress_oauth" },
         ],
       },
@@ -52,7 +52,7 @@ export class PublerPostSchedule implements INodeType {
         name: "contentType",
         type: "options",
         required: true,
-        default: "",
+        default: "photo",
         description: "The type of content to post",
         options: [
           { name: "Photo", value: "photo" },
@@ -85,7 +85,6 @@ export class PublerPostSchedule implements INodeType {
         displayName: "Media IDs",
         name: "mediaIds",
         type: "string",
-        required: false,
         default: [],
         typeOptions: {
           multipleValues: true,
@@ -97,7 +96,6 @@ export class PublerPostSchedule implements INodeType {
         displayName: "Link URL",
         name: "linkUrl",
         type: "string",
-        required: false,
         default: "",
         displayOptions: {
           show: {

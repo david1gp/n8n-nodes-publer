@@ -91,7 +91,6 @@ export class PublerCompetitorAnalysis implements INodeType {
         name: "sortType",
         type: "options",
         default: "asc",
-        description: "Sort direction",
         options: [
           { name: "Ascending", value: "asc" },
           { name: "Descending", value: "desc" },
