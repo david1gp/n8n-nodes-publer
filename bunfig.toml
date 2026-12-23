@@ -1,2 +1,169 @@
 [console]
 depth = 5
+
+[fmt]
+printWidth = 120
+tabWidth = 2
+useTabs = false
+semi = false
+singleQuote = false
+trailingComma = "all"
+# Markdown is not formatted: bun fmt rewrites unquoted wildcards, for example ZITADEL_* into ZITADEL__.
+ignorePatterns = ["*.md", "*.mdx"]
+
+# Strict JSON-with-comments parsers reject trailing commas.
+[[fmt.overrides]]
+files = ["*.jsonc", "*.json5", "*.code-workspace", "tsconfig*.json", ".vscode/*.json"]
+options = { trailingComma = "none" }
+
+# Built-in rules only. Suppress with: // eslint-disable-next-line <rule> -- reason
+[lint]
+
+[lint.rules]
+# --- recommended rules that stay off
+"@typescript-eslint/no-explicit-any" = "off"
+"@typescript-eslint/ban-ts-comment" = "off"
+"no-useless-assignment" = "off"
+"no-empty" = "off"
+"no-unassigned-vars" = "off"
+"preserve-caught-error" = "off"
+"no-useless-escape" = "off"
+
+# --- a11y
+"jsx-a11y/alt-text" = "error"
+"jsx-a11y/anchor-has-content" = "warn"
+"jsx-a11y/anchor-is-valid" = "error"
+"jsx-a11y/anchor-ambiguous-text" = "error"
+"jsx-a11y/aria-activedescendant-has-tabindex" = "error"
+"jsx-a11y/aria-props" = "error"
+"jsx-a11y/aria-proptypes" = "error"
+"jsx-a11y/aria-role" = "error"
+"jsx-a11y/aria-unsupported-elements" = "error"
+"jsx-a11y/autocomplete-valid" = "off" # rejects valid tokens such as given-name
+"jsx-a11y/click-events-have-key-events" = "warn"
+"jsx-a11y/heading-has-content" = "error"
+"jsx-a11y/html-has-lang" = "error"
+"jsx-a11y/iframe-has-title" = "error"
+"jsx-a11y/img-redundant-alt" = "error"
+"jsx-a11y/interactive-supports-focus" = "error"
+"jsx-a11y/label-has-associated-control" = "warn"
+"jsx-a11y/lang" = "error"
+"jsx-a11y/media-has-caption" = "error"
+"jsx-a11y/mouse-events-have-key-events" = "error"
+"jsx-a11y/no-access-key" = "error"
+"jsx-a11y/no-aria-hidden-on-focusable" = "error"
+"jsx-a11y/no-autofocus" = "error"
+"jsx-a11y/no-distracting-elements" = "error"
+"jsx-a11y/no-interactive-element-to-noninteractive-role" = "error"
+"jsx-a11y/no-noninteractive-element-to-interactive-role" = "error"
+"jsx-a11y/no-noninteractive-tabindex" = "error"
+"jsx-a11y/no-redundant-roles" = "error"
+"jsx-a11y/no-static-element-interactions" = "warn"
+"jsx-a11y/prefer-tag-over-role" = "warn"
+"jsx-a11y/role-has-required-aria-props" = "error"
+"jsx-a11y/role-supports-aria-props" = "error"
+"jsx-a11y/scope" = "error"
+"jsx-a11y/tabindex-no-positive" = "error"
+"react/button-has-type" = "warn"
+
+# --- complexity
+"no-regex-spaces" = "warn"
+"prefer-rest-params" = "warn"
+"@typescript-eslint/no-wrapper-object-types" = "warn"
+"@typescript-eslint/no-unsafe-function-type" = "warn"
+"@typescript-eslint/no-empty-object-type" = "warn"
+"no-sequences" = "warn"
+"no-extra-boolean-cast" = "warn"
+"unicorn/prefer-array-flat" = "warn"
+"unicorn/no-static-only-class" = "warn"
+"no-useless-catch" = "warn"
+"@typescript-eslint/no-useless-constructor" = "warn"
+"@typescript-eslint/no-useless-empty-export" = "warn"
+"react/jsx-no-useless-fragment" = "warn"
+"no-extra-label" = "warn"
+"no-lone-blocks" = "warn"
+"no-useless-rename" = "warn"
+"unicorn/no-useless-switch-case" = "warn"
+"no-unneeded-ternary" = "warn"
+"@typescript-eslint/no-this-alias" = "warn"
+"@typescript-eslint/no-unnecessary-type-constraint" = "warn"
+"no-undef-init" = "warn"
+"prefer-arrow-callback" = "warn"
+"unicorn/prefer-date-now" = "warn"
+"unicorn/prefer-array-flat-map" = "warn"
+"unicorn/prefer-array-index-of" = "warn"
+"dot-notation" = "warn"
+"unicorn/prefer-math-min-max" = "warn"
+"prefer-numeric-literals" = "warn"
+"@typescript-eslint/prefer-optional-chain" = "warn"
+"prefer-regex-literals" = "warn"
+
+# --- correctness
+"no-constructor-return" = "error"
+"no-inner-declarations" = "error"
+"no-nonoctal-decimal-escape" = "error"
+"no-loss-of-precision" = "error"
+"no-unsafe-optional-chaining" = "warn"
+"@typescript-eslint/no-unused-vars" = "warn"
+"no-unused-private-class-members" = "warn"
+"radix" = "warn"
+"react/jsx-no-comment-textnodes" = "error"
+"react/void-dom-elements-no-children" = "error"
+"no-new-native-nonconstructor" = "error"
+"oxc/const-comparisons" = "error"
+
+# --- performance / security
+"oxc/no-accumulating-spread" = "warn"
+"react/jsx-no-target-blank" = ["error", { allowReferrer = true }]
+"no-eval" = "error"
+"react/jsx-no-script-url" = "error"
+
+# --- style
+"prefer-const" = "warn"
+"prefer-exponentiation-operator" = "warn"
+"@typescript-eslint/no-array-constructor" = "warn"
+"@typescript-eslint/prefer-literal-enum-member" = "warn"
+"unicorn/prefer-node-protocol" = "warn"
+"@typescript-eslint/prefer-function-type" = "warn"
+"prefer-template" = "warn"
+"no-param-reassign" = "error"
+"@typescript-eslint/prefer-as-const" = "error"
+"default-param-last" = "error"
+"@typescript-eslint/prefer-enum-initializers" = "error"
+"react/self-closing-comp" = "error"
+"one-var" = ["error", "never"]
+"unicorn/prefer-number-properties" = "error"
+"no-else-return" = "error"
+
+# --- suspicious
+"no-cond-assign" = ["error", "always"]
+"no-ex-assign" = "error"
+"react/jsx-no-duplicate-props" = "error"
+"no-labels" = "warn"
+"oxc/no-const-enum" = "warn"
+"unicorn/no-document-cookie" = "warn"
+"eqeqeq" = ["error", "always", { null = "ignore" }]
+"@typescript-eslint/no-duplicate-enum-values" = "warn"
+"bun:test/no-export" = "error"
+"bun:test/no-focused-tests" = "warn"
+"bun:test/no-identical-title" = "warn"
+"no-restricted-globals" = [
+  "warn",
+  { name = "isFinite", message = "Use Number.isFinite" },
+  { name = "isNaN", message = "Use Number.isNaN" },
+]
+"no-label-var" = "error"
+"@typescript-eslint/no-misused-new" = "error"
+"oxc/misrefactored-assign-op" = "error"
+"no-octal-escape" = "warn"
+"no-proto" = "warn"
+"no-prototype-builtins" = "warn"
+"strict" = ["warn", "never"]
+"no-self-compare" = "error"
+"no-template-curly-in-string" = "warn"
+"unicorn/no-thenable" = "error"
+"@typescript-eslint/adjacent-overload-signatures" = "warn"
+"default-case-last" = "warn"
+"unicorn/no-instanceof-array" = "warn"
+"array-callback-return" = "error"
+"oxc/approx-constant" = "warn"
