@@ -16,12 +16,11 @@
     "preserveConstEnums": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,
-    "incremental": true,
+    "incremental": false,
     "declaration": true,
     "sourceMap": true,
     "skipLibCheck": true,
-    "outDir": "./dist/",
-    "tsBuildInfoFile": "./build/tsconfig.tsbuildinfo"
+    "outDir": "./dist/"
   },
   "include": ["credentials/**/*", "nodes/**/*", "nodes/**/*.json", "package.json"]
 }
